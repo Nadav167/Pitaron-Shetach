@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { AgentChatMessage, AgentChatResponse, AgentErrorCode } from "../../src/types/itinerary";
-import { authenticate, consumeUsage, fetchItineraryTitles, isSupabaseConfigured } from "../supabase";
+import { authenticate, consumeUsage, fetchItineraryTitles, isFirebaseConfigured } from "../firebase";
 import { runAgent } from "../agent/runAgent";
 
 /**
@@ -43,7 +43,7 @@ function parseHistory(body: unknown): AgentChatMessage[] | null {
 }
 
 export async function handleAgentChat(request: Request): Promise<Response> {
-  if (!process.env.ANTHROPIC_API_KEY || !isSupabaseConfigured()) {
+  if (!process.env.ANTHROPIC_API_KEY || !isFirebaseConfigured()) {
     return json(503, { error: "notConfigured" });
   }
 
@@ -67,7 +67,7 @@ export async function handleAgentChat(request: Request): Promise<Response> {
 
   let messagesLeft: number;
   try {
-    const left = await consumeUsage(user.db, "message");
+    const left = await consumeUsage(user, "message");
     if (left === "dailyLimit" || left === "siteLimit") return json(429, { error: left });
     messagesLeft = left;
   } catch (error) {
@@ -78,7 +78,7 @@ export async function handleAgentChat(request: Request): Promise<Response> {
   try {
     // Only ids that really are this user's saved itineraries are reported
     // to the agent as saved.
-    const saved = await fetchItineraryTitles(user.db, savedIds).catch(() => []);
+    const saved = await fetchItineraryTitles(user, savedIds).catch(() => []);
     const result = await runAgent(history, locale, user, saved);
     return json(200, { reply: result.reply, itinerary: result.itinerary, messagesLeft });
   } catch (error) {

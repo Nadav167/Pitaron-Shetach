@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { AgentChatMessage } from "../../src/types/itinerary";
-import type { UserContext } from "../supabase";
+import type { UserContext } from "../firebase";
 import { requestContext, STABLE_SYSTEM_PROMPT } from "./prompt";
 import { AGENT_TOOLS, executeTool } from "./tools";
 

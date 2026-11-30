@@ -1,11 +1,19 @@
-import type { Session } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+  type User,
+} from "firebase/auth";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
 
 /**
  * Account business logic: register, log in, log out and read the user's
- * profile, on top of Supabase Auth. Screens and contexts call these
- * functions; nothing outside this file talks to `supabase.auth` directly
- * (except AuthContext subscribing to session changes).
+ * profile, on top of Firebase Authentication + the `users/{uid}` document
+ * in Firestore. Screens and contexts call these functions; nothing outside
+ * this file talks to Firebase Auth directly (except AuthContext
+ * subscribing to sign-in changes).
  *
  * Errors are thrown as AccountError with a stable `code` that the UI maps
  * to a translated message (`auth.error.<code>` in the i18n files), so no
@@ -42,46 +50,42 @@ export class AccountError extends Error {
   }
 }
 
-/** Supabase's own minimum (Auth settings → "Minimum password length"). */
+/** Firebase Authentication's own minimum password length. */
 export const MIN_PASSWORD_LENGTH = 6;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function client() {
-  if (!supabase) throw new AccountError("notConfigured");
-  return supabase;
+function services() {
+  if (!auth || !db) throw new AccountError("notConfigured");
+  return { auth, db };
 }
 
-/**
- * Translates a Supabase Auth error into one of our codes. Supabase sends a
- * machine-readable `code` on newer versions; the message checks cover the
- * older wording of the same errors.
- */
-function toAccountError(error: { message?: string; code?: string; status?: number }): AccountError {
-  const code = error.code ?? "";
-  const message = (error.message ?? "").toLowerCase();
-  if (code === "user_already_exists" || code === "email_exists" || message.includes("already registered")) {
-    return new AccountError("emailTaken", error.message);
+/** Translates a Firebase error (`code` like "auth/email-already-in-use") into one of our codes. */
+export function toAccountError(error: unknown): AccountError {
+  if (error instanceof AccountError) return error;
+  const { code = "", message = "" } = (error ?? {}) as { code?: string; message?: string };
+  switch (code) {
+    case "auth/email-already-in-use":
+      return new AccountError("emailTaken", message);
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+    case "auth/user-disabled":
+      return new AccountError("invalidCredentials", message);
+    case "auth/weak-password":
+      return new AccountError("weakPassword", message);
+    case "auth/invalid-email":
+    case "auth/missing-email":
+      return new AccountError("invalidEmail", message);
+    case "auth/too-many-requests":
+      return new AccountError("rateLimited", message);
+    case "auth/network-request-failed":
+    case "unavailable":
+      return new AccountError("network", message);
+    default:
+      return new AccountError("unknown", message);
   }
-  if (code === "invalid_credentials" || message.includes("invalid login credentials")) {
-    return new AccountError("invalidCredentials", error.message);
-  }
-  if (code === "email_not_confirmed" || message.includes("email not confirmed")) {
-    return new AccountError("emailNotConfirmed", error.message);
-  }
-  if (code === "weak_password" || message.includes("password should be")) {
-    return new AccountError("weakPassword", error.message);
-  }
-  if (code === "email_address_invalid" || code === "validation_failed" || message.includes("invalid format")) {
-    return new AccountError("invalidEmail", error.message);
-  }
-  if (code.startsWith("over_") || error.status === 429) {
-    return new AccountError("rateLimited", error.message);
-  }
-  if (message.includes("failed to fetch") || message.includes("network")) {
-    return new AccountError("network", error.message);
-  }
-  return new AccountError("unknown", error.message);
 }
 
 /** Checks the register form before anything is sent. Throws AccountError. */
@@ -101,50 +105,50 @@ export function validateRegistration(input: RegisterInput): RegisterInput {
 }
 
 /**
- * Creates the account and signs the user in. The first/last name travel as
- * sign-up metadata, and a database trigger turns them into the user's
- * `profiles` row (see the 0003 migration).
+ * Creates the account and signs the user in (Firebase signs a new account
+ * in straight away; there is no email confirmation step). The name is kept
+ * twice: as the auth user's displayName, so the welcome message never waits
+ * for Firestore, and in the `users/{uid}` profile document.
  */
-export async function register(input: RegisterInput): Promise<Session | null> {
+export async function register(input: RegisterInput): Promise<User> {
   const clean = validateRegistration(input);
-  const { data, error } = await client().auth.signUp({
-    email: clean.email,
-    password: clean.password,
-    options: { data: { first_name: clean.firstName, last_name: clean.lastName } },
-  });
-  if (error) throw toAccountError(error);
-  // With "Confirm email" turned off (as this project is set up), sign-up
-  // returns a session straight away. If confirmation is ever turned on,
-  // there is no session yet and the user must confirm first.
-  if (!data.session) throw new AccountError("emailNotConfirmed");
-  return data.session;
+  const s = services();
+  try {
+    const { user } = await createUserWithEmailAndPassword(s.auth, clean.email, clean.password);
+    await updateProfile(user, { displayName: `${clean.firstName} ${clean.lastName}` });
+    await setDoc(doc(s.db, "users", user.uid), {
+      firstName: clean.firstName,
+      lastName: clean.lastName,
+      createdAt: serverTimestamp(),
+    });
+    return user;
+  } catch (error) {
+    throw toAccountError(error);
+  }
 }
 
-export async function logIn(email: string, password: string): Promise<Session> {
+export async function logIn(email: string, password: string): Promise<User> {
   const cleanEmail = email.trim().toLowerCase();
   if (!cleanEmail || !password) throw new AccountError("missingFields");
-  const { data, error } = await client().auth.signInWithPassword({ email: cleanEmail, password });
-  if (error) throw toAccountError(error);
-  return data.session;
+  try {
+    const { user } = await signInWithEmailAndPassword(services().auth, cleanEmail, password);
+    return user;
+  } catch (error) {
+    throw toAccountError(error);
+  }
 }
 
-/**
- * Logs out. A normal sign-out also revokes the session on the server; if
- * that request fails (e.g. no connection), Supabase keeps the session, so
- * the fallback clears it on this device only. Pressing "Log out" must always
- * leave the device logged out.
- */
+/** Logs out on this device. Firebase clears the local session even without a connection. */
 export async function logOut(): Promise<void> {
-  const { error } = await client().auth.signOut();
-  if (error) await client().auth.signOut({ scope: "local" });
+  await signOut(services().auth);
 }
 
 export async function fetchProfile(userId: string): Promise<Profile | null> {
-  const { data, error } = await client()
-    .from("profiles")
-    .select("first_name, last_name")
-    .eq("id", userId)
-    .maybeSingle();
-  if (error) throw toAccountError(error);
-  return data ? { firstName: data.first_name, lastName: data.last_name } : null;
+  try {
+    const snap = await getDoc(doc(services().db, "users", userId));
+    const data = snap.data();
+    return data ? { firstName: String(data.firstName ?? ""), lastName: String(data.lastName ?? "") } : null;
+  } catch (error) {
+    throw toAccountError(error);
+  }
 }
