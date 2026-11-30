@@ -1,6 +1,12 @@
 # One-off: moves users, favorites and itineraries from Supabase to Firebase.
-# Run it by hand: Actions → "Migrate to Firebase" → Run workflow.
-# Start with "dry run" on: it only counts what would be moved.
+#
+# Runs when scripts/migrate-mode.txt changes on the `firebase` branch (a manual
+# "Run workflow" button only works for workflows on the default branch, and
+# this branch isn't merged yet). The file says what to do:
+#   dry-run  → only count what would be moved (start with this)
+#   write    → actually move it
+#   idle     → nothing
+# It can also be started by hand once this file is on main.
 #
 # Needs two repository secrets (Settings → Secrets and variables → Actions):
 #   SUPABASE_DB_URL           Supabase → Project Settings → Database → Connection
@@ -12,12 +18,10 @@
 name: Migrate to Firebase
 
 on:
+  push:
+    branches: [firebase]
+    paths: [scripts/migrate-mode.txt]
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "Only count, don't write"
-        type: boolean
-        default: true
 
 jobs:
   migrate:
@@ -35,7 +39,10 @@ jobs:
           NODE_PATH: /tmp/migrate/node_modules
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          mode=$(tr -d '[:space:]' < scripts/migrate-mode.txt)
+          echo "Mode: $mode"
+          if [ "$mode" != "dry-run" ] && [ "$mode" != "write" ]; then echo "Nothing to do."; exit 0; fi
+          if [ "$mode" = "write" ]; then export DRY_RUN=false; else export DRY_RUN=true; fi
           cp scripts/migrateToFirebase.mjs /tmp/migrate/migrate.mjs
           node /tmp/migrate/migrate.mjs
