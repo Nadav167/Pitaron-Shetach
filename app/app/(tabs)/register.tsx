@@ -15,8 +15,8 @@ import {
 
 /**
  * Create an account: first name, last name, email, password — nothing else.
- * Email confirmation is off in this project's Supabase settings, so a
- * successful sign-up signs the user straight in.
+ * Firebase signs a new account in straight away (there is no email
+ * confirmation step), so a successful sign-up signs the user straight in.
  */
 export default function RegisterScreen() {
   const { t } = useLocale();

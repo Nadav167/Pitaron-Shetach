@@ -30,7 +30,7 @@ type Props = {
  *
  * Renders nothing while the session is being restored (so a signed-in user
  * never sees "Log in" flash first), or when the app was built without
- * Supabase keys.
+ * the Firebase config.
  */
 export default function AccountButton({ compact = false }: Props) {
   const { t, writingDirection } = useLocale();

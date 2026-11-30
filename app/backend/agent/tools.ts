@@ -1,6 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import type { ItineraryPlan } from "../../src/types/itinerary";
-import { consumeUsage, insertItinerary, type UserContext } from "../supabase";
+import { consumeUsage, insertItinerary, type UserContext } from "../firebase";
 import { campsiteDetails } from "./campsites";
 import { findNearbyPlaces, PLACE_CATEGORIES } from "./places";
 
@@ -145,13 +145,13 @@ export async function executeTool(name: string, input: unknown, ctx: ToolContext
         return fail("The plan needs at least one day.");
       }
       if (plan.days.length > 14) return fail("Plans are limited to 14 days.");
-      const left = await consumeUsage(ctx.db, "itinerary");
+      const left = await consumeUsage(ctx, "itinerary");
       if (left === "dailyLimit" || left === "siteLimit") {
         return fail(
           "Not saved: the user has reached today's limit of 3 saved itineraries. Tell them, and offer to keep refining the plan in the chat; they can save it tomorrow."
         );
       }
-      const id = await insertItinerary(ctx.db, ctx.userId, plan);
+      const id = await insertItinerary(ctx, plan);
       ctx.onItinerarySaved({ id, title: plan.title });
       return asJson({ saved: true, id, itinerariesLeftToday: left });
     }

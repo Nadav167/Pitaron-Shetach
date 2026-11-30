@@ -8,7 +8,7 @@ import path from "node:path";
  *
  * and in app/.env:  EXPO_PUBLIC_AGENT_API_URL=http://localhost:8787
  *
- * It loads app/.env (ANTHROPIC_API_KEY + the Supabase keys), then serves
+ * It loads app/.env (ANTHROPIC_API_KEY + FIREBASE_SERVICE_ACCOUNT + the Firebase web config), then serves
  * the same handlers Vercel does. CORS is open here only: on Vercel the
  * website and the functions share one origin, and native apps don't do CORS.
  */

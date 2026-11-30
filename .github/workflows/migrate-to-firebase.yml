@@ -1,0 +1,41 @@
+# One-off: moves users, favorites and itineraries from Supabase to Firebase.
+# Run it by hand: Actions → "Migrate to Firebase" → Run workflow.
+# Start with "dry run" on: it only counts what would be moved.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL           Supabase → Project Settings → Database → Connection
+#                             string (URI, "Session pooler"), with the DB password filled in.
+#   FIREBASE_SERVICE_ACCOUNT  Firebase → Project settings → Service accounts →
+#                             Generate new private key → paste the whole JSON file.
+# Delete both secrets after the move.
+
+name: Migrate to Firebase
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only count, don't write"
+        type: boolean
+        default: true
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install the two libraries the script needs
+        run: npm install --no-save --no-package-lock --prefix /tmp/migrate pg@8 firebase-admin@13
+      - name: Migrate
+        env:
+          NODE_PATH: /tmp/migrate/node_modules
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          cp scripts/migrateToFirebase.mjs /tmp/migrate/migrate.mjs
+          node /tmp/migrate/migrate.mjs

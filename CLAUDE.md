@@ -10,7 +10,7 @@ A cross-platform mobile app and website for locating night camps and campsites i
 
 \- Backend: Node.js (TypeScript) + Express
 
-\- Database: PostgreSQL (Supabase)
+\- Accounts and user data: Firebase (Authentication + Firestore). Rules in `firebase/firestore.rules`. Moved from Supabase (branch `firebase`, 2026-11-30); the old SQL is kept in `supabase/` for reference.
 
 
 

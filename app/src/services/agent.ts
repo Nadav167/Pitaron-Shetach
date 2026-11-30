@@ -1,10 +1,10 @@
 import { Platform } from "react-native";
-import { supabase } from "@/lib/supabase";
+import { auth } from "@/lib/firebase";
 import type { AgentChatMessage, AgentChatResponse, AgentErrorCode } from "@/types/itinerary";
 
 /**
  * Talks to the travel agent (POST /api/agent/chat, a Vercel function; see
- * app/backend/). The request carries the signed-in user's Supabase access
+ * app/backend/). The request carries the signed-in user's Firebase ID
  * token: the agent is for signed-in users only, and it saves itineraries
  * into their account with it.
  *
@@ -31,7 +31,8 @@ export async function sendAgentMessage(
   messages: AgentChatMessage[],
   locale: "he" | "en"
 ): Promise<AgentChatResponse> {
-  const token = (await supabase?.auth.getSession())?.data.session?.access_token;
+  // getIdToken refreshes the token when it is close to expiring.
+  const token = await auth?.currentUser?.getIdToken().catch(() => null);
   if (!token) throw new AgentError("unauthenticated");
 
   let res: Response;

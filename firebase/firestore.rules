@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Firestore security rules for Pitaron Shetach (replaces the Supabase Row
+// Level Security policies from supabase/migrations/0003 + 0004).
+//
+// Paste this whole file into Firebase console → Firestore Database → Rules →
+// Publish (or deploy it with `firebase deploy --only firestore:rules`).
+//
+// - users/{uid}                     the profile: the owner reads it, creates it at
+//                                   sign-up and may change the two name fields.
+// - users/{uid}/favorites/{id}      the owner reads, adds and removes.
+// - users/{uid}/itineraries/{id}    the owner reads and deletes; only the travel
+//                                   agent (server, Admin SDK) creates them.
+// - agentUsage/**                   server only (Admin SDK bypasses these rules).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validName(v) {
+      return v is string && v.size() >= 1 && v.size() <= 50;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['firstName', 'lastName', 'createdAt'])
+        && validName(request.resource.data.firstName)
+        && validName(request.resource.data.lastName);
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firstName', 'lastName'])
+        && validName(request.resource.data.firstName)
+        && validName(request.resource.data.lastName);
+
+      match /favorites/{campsiteId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && campsiteId.size() <= 200
+          && request.resource.data.keys().hasOnly(['createdAt']);
+      }
+
+      match /itineraries/{itineraryId} {
+        allow read, delete: if isOwner(uid);
+      }
+    }
+
+    // Everything else (including agentUsage) is closed to the app.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

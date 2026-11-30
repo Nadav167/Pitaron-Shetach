@@ -1,6 +1,6 @@
 /**
  * A trip planned by the travel agent, as stored in the `itineraries` table
- * (supabase/migrations/0004_travel_agent.sql) and shown on the Itineraries
+ * (Firestore: users/{uid}/itineraries, saved by the travel agent) and shown on the Itineraries
  * tab and in the PDF.
  *
  * The agent fills `ItineraryPlan` through its save_itinerary tool, whose

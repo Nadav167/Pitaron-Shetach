@@ -1,5 +1,14 @@
 # Handoff (2026-10-19): where the project stands
 
+> **2026-11-30: moving from Supabase to Firebase** (branch `firebase`). Supabase paused the free project for inactivity even with the daily keep-alive, so accounts, favorites, itineraries and the travel agent now use Firebase Authentication + Firestore:
+> - App: `src/lib/firebase.ts`, `src/services/{account,favorites,itineraries,agent}.ts`, `src/context/AuthContext.tsx`.
+> - Agent (Vercel function): `backend/firebase.ts` (Admin SDK; verifies the ID token, same daily limits as `agent_consume`).
+> - Data layout: `users/{uid}` profile, `users/{uid}/favorites/{campsiteId}`, `users/{uid}/itineraries/{id}`, `agentUsage/{day}[/users/{uid}]` (server only). Rules: `firebase/firestore.rules`.
+> - Env: `EXPO_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_APP_ID`; server-only `FIREBASE_SERVICE_ACCOUNT`. See `app/.env.example`.
+> - Moving the existing users (same uid and password) and their data: `.github/workflows/migrate-to-firebase.yml` (run by hand, dry run first).
+> - To go live: Firebase project with Email/Password + Firestore, publish the rules, set the env vars on Vercel, run the migration, merge to `main`.
+> The sections below describe the Supabase setup as it was.
+
 Read this before starting. Older detail is in `docs/ARCHITECTURE.md` and the claude.ai project docs.
 
 ## State of the repo
