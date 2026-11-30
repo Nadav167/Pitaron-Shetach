@@ -5,8 +5,8 @@
 > - Agent (Vercel function): `backend/firebase.ts` (Admin SDK; verifies the ID token, same daily limits as `agent_consume`).
 > - Data layout: `users/{uid}` profile, `users/{uid}/favorites/{campsiteId}`, `users/{uid}/itineraries/{id}`, `agentUsage/{day}[/users/{uid}]` (server only). Rules: `firebase/firestore.rules`.
 > - Env: `EXPO_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_APP_ID`; server-only `FIREBASE_SERVICE_ACCOUNT`. See `app/.env.example`.
-> - Moving the existing users (same uid and password) and their data: `.github/workflows/migrate-to-firebase.yml` (run by hand, dry run first).
-> - To go live: Firebase project with Email/Password + Firestore, publish the rules, set the env vars on Vercel, run the migration, merge to `main`.
+> - Existing Supabase users were NOT moved (3 users, Nadav chose to start fresh); everyone registers again.
+> - Firebase project `pitron-shetach`: Email/Password on, Firestore (eur3) with the rules published; `FIREBASE_SERVICE_ACCOUNT` set on Vercel.
 > The sections below describe the Supabase setup as it was.
 
 Read this before starting. Older detail is in `docs/ARCHITECTURE.md` and the claude.ai project docs.
