@@ -14,16 +14,15 @@ import { getFirestore, type Firestore } from "firebase/firestore";
  * (firebase/firestore.rules). The service-account key must never be put
  * here; only the serverless agent uses it (backend/firebaseAdmin.ts).
  *
- * Configured from app/.env (see .env.example). When the values are missing,
- * `auth` and `db` are null and the account features hide themselves, so the
- * rest of the app keeps working without a backend.
+ * The project's own config is built in below; EXPO_PUBLIC_FIREBASE_* values
+ * in app/.env override it (e.g. to point a local build at a test project).
  */
 
 const config = {
-  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
-  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY ?? "AIzaSyBDivTENF3QCyEsQ_peHkcbldbw7yn_ILs",
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "pitron-shetach.firebaseapp.com",
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? "pitron-shetach",
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID ?? "1:988933826066:web:456b5cb491e7eec9c69acb",
 };
 
 export const isAccountsEnabled = Boolean(config.apiKey && config.projectId);
