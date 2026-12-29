@@ -130,7 +130,7 @@ export default function CampsiteDetailScreen() {
   const coordsSource = coordsSourceName(campsite);
   // The import's own source, then any that filled in details later.
   const dataSources = [...new Set([campsite.source.name, ...(campsite.source.extraSources ?? []).map((s) => s.name)])].join(", ");
-  const coverCredit = campsite.photos.find((photo) => !photo.isPlaceholder)?.credit ?? null;
+  const cover = campsite.photos.find((photo) => !photo.isPlaceholder);
   const favoriteLabel = favorite ? t("site.removeFromFavorites") : t("site.addToFavorites");
 
   const share = async () => {
@@ -373,7 +373,15 @@ export default function CampsiteDetailScreen() {
             <Text style={styles.provenance}>{`${t("site.dataFrom")}: ${dataSources}`}</Text>
             {coordsSource && <Text style={styles.provenance}>{`${t("site.coordsFrom")}: ${coordsSource}`}</Text>}
             {/* Commons photos are CC-licensed and must credit author + licence. */}
-            {coverCredit && <Text style={styles.provenance}>{`${t("site.photoFrom")}: ${coverCredit}`}</Text>}
+            {cover?.credit && (
+              <Text
+                style={[styles.provenance, cover.pageUrl && styles.provenanceLink]}
+                accessibilityRole={cover.pageUrl ? "link" : undefined}
+                onPress={cover.pageUrl ? () => Linking.openURL(cover.pageUrl!) : undefined}
+              >
+                {`${t("site.photoFrom")}: ${cover.credit}`}
+              </Text>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -530,6 +538,7 @@ function makeStyles(colors: ColorTokens, writingDirection: "rtl" | "ltr", ltr: b
       gap: 4,
     },
     provenance: { fontFamily: fonts.body, fontSize: 12.5, color: colors.textMuted, ...text },
+    provenanceLink: { textDecorationLine: "underline" },
     noCoords: { fontFamily: fonts.body, fontSize: 13, color: colors.textMuted, fontStyle: "italic", ...text },
     closedBanner: {
       flexDirection: "row",

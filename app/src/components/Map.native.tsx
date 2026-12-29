@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Dimensions, StyleSheet, Text, View } from "react-native";
+import { Dimensions, Linking, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, Polygon, UrlTile, type MapPressEvent, type Region } from "react-native-maps";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import type { Campsite } from "@/types/campsite";
@@ -189,6 +189,7 @@ export default function Map({
   };
 
   return (
+    <View style={styles.map}>
     <MapView
       ref={mapRef}
       style={styles.map}
@@ -276,12 +277,30 @@ export default function Map({
         );
       })}
     </MapView>
+      {/* Required by OpenStreetMap's licence and tile policy. */}
+      <Text
+        style={[styles.attribution, { bottom: overlayInsets.bottom }]}
+        accessibilityRole="link"
+        onPress={() => Linking.openURL("https://www.openstreetmap.org/copyright")}
+      >
+        © OpenStreetMap contributors
+      </Text>
+    </View>
   );
 }
 
 function makeStyles(colors: ColorTokens) {
   return StyleSheet.create({
     map: { flex: 1, backgroundColor: colors.background },
+    attribution: {
+      position: "absolute",
+      right: 0,
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      fontSize: 11,
+      color: "#333333",
+      backgroundColor: "rgba(255,255,255,0.8)",
+    },
     pin: {
       width: 30,
       height: 30,

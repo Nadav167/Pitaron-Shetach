@@ -126,6 +126,15 @@ export default function AccountButton({ compact = false }: Props) {
           logOut().catch(() => {});
         }}
       />
+      <Menu.Item
+        leadingIcon="account-remove-outline"
+        title={t("deleteAccount.title")}
+        titleStyle={{ fontFamily: fonts.bodyMedium, textAlign: "right", writingDirection }}
+        onPress={() => {
+          setMenuVisible(false);
+          router.push("/delete-account");
+        }}
+      />
     </Menu>
   );
 }

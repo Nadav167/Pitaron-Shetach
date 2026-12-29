@@ -125,6 +125,7 @@ export default function SideMenu({ visible, onClose }: Props) {
           <View style={styles.divider} />
 
           {row("about", "information-outline", t("about.title"), () => go("/about"), pathname === "/about")}
+          {row("privacy", "shield-account-outline", t("privacy.title"), () => go("/privacy"), pathname === "/privacy")}
           {/* Named in the language it switches TO, so someone who can't
               read the current one can still find it. */}
           {row("language", "translate", locale === "he" ? "English" : "עברית", () => {

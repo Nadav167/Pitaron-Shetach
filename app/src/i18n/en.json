@@ -139,7 +139,13 @@
     "accuracyBody": "Information about non-official sites comes from a third party and may be inaccurate or out of date: prices, opening hours and even whether a place is still operating can change. We recommend calling to confirm before you set out.",
     "independent": "Pitron Shetach is an independent project and is not affiliated with the Nature and Parks Authority or with the sites listed here.",
     "contactTitle": "Contact",
-    "contactBody": "Found a mistake, or know a site we should add? We'd love to hear from you."
+    "contactBody": "Found a mistake, or know a site we should add? We'd love to hear from you.",
+    "reportLink": "Report on GitHub",
+    "creditsTitle": "Credits and licences",
+    "creditsBody": "The maps and part of the campsite information are based on OpenStreetMap, © OpenStreetMap contributors. The data that comes from there is available under the ODbL. Photos are from Wikimedia Commons; the photographer, licence and a link to the original are on each site's page.",
+    "osmLink": "OpenStreetMap's licence",
+    "dataLink": "The data file",
+    "ccLink": "Creative Commons BY-SA 4.0 licence"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -262,5 +268,35 @@
     "locateFailed": "We couldn't find your location",
     "outsideIsrael": "Your location is outside the map area",
     "showList": "List view"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Updated 29 December 2026",
+    "registerNote": "By registering you accept the",
+    "title1": "Who is responsible",
+    "body1": "Pitron Shetach is a free, independent project by Nadav Cohen. For questions and requests about your data, use \"Contact\" on the About page.",
+    "title2": "Without an account",
+    "body2": "You can search, use the map and save favorites without registering. Favorites, language and display mode are kept only on your device.",
+    "title3": "With an account",
+    "body3": "We store your first name, last name, email, favorites, saved itineraries and how many times a day you used the trip planner. Giving these details is your choice and not a legal duty, but an account cannot be opened without them. They are used only to run the service. Firebase manages your password; we cannot see it.",
+    "title4": "Trip planner",
+    "body4": "What you write to the planner is sent to Anthropic, the company that runs the AI model, to get an answer. The conversation is kept on your device; we store only the itineraries. Please don't write sensitive information there.",
+    "title5": "Location",
+    "body5": "Your location is used only when you tap \"My location\" and allow it in the browser. It is processed on your device and we don't store it. The map loads the area on your screen from OpenStreetMap.",
+    "title6": "Who else receives data",
+    "body6": "The service runs on Google Firebase (accounts and data), Vercel (hosting and visit counts), Anthropic (trip planner), OpenStreetMap and FOSSGIS (maps and routes) and Wikimedia (photos). They receive your IP address and technical details when the site contacts them, and some operate outside Israel. We don't sell data and there are no ads.",
+    "title7": "Statistics",
+    "body7": "We count page visits with Vercel Web Analytics, without cookies and without identifying you, to learn whether the site is useful.",
+    "title8": "Your rights",
+    "body8": "You may ask to see, correct or delete your data. You can delete your account and everything in it yourself, immediately and permanently, on the delete account page."
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "subtitle": "This is permanent: your details, favorites and saved itineraries will be deleted and cannot be restored. Type your password to confirm.",
+    "submit": "Permanently delete my account",
+    "signedOut": "To delete your account, log in to it first.",
+    "done": "Your account and all its data have been deleted.",
+    "cancel": "Changed your mind?",
+    "back": "Back to the site"
   }
 }

@@ -121,6 +121,8 @@ export type Photo = {
    */
   isPlaceholder?: boolean;
   credit?: string;
+  /** The photo's Wikimedia Commons file page: its author, licence and original. */
+  pageUrl?: string;
 };
 
 export type Contact = {
@@ -141,6 +143,8 @@ export type CampsiteSource = {
   scrapedAt?: string;
   /** Set when sources disagree or a value needs a human eyeball before trusting. */
   needsReview?: boolean;
+  /** Set once scripts/preparePublicData.js removed copied photos and text. */
+  publicText?: boolean;
   /**
    * Other pages that filled in details of this record after it was
    * imported (scripts/enrichCampsites.js): the Nature and Parks Authority's

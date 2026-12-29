@@ -25,8 +25,12 @@ try {
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { handleAgentChat } = require("./controllers/agentChat") as typeof import("./controllers/agentChat");
 
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { handleAccountDelete } = require("./controllers/accountDelete") as typeof import("./controllers/accountDelete");
+
 const routes: Record<string, (request: Request) => Promise<Response>> = {
   "POST /api/agent/chat": handleAgentChat,
+  "POST /api/account/delete": handleAccountDelete,
 };
 
 const CORS_HEADERS = {

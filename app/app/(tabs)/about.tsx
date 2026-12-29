@@ -1,16 +1,24 @@
 import React, { useMemo } from "react";
 import { Linking, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "react-native-paper";
+import { useRouter } from "expo-router";
 import { useLocale } from "@/context/LocaleContext";
 import { useThemeColors } from "@/context/ThemeContext";
 import { useResponsive } from "@/hooks/useResponsive";
 import { useBottomClearance } from "@/hooks/useBottomClearance";
-import { CONTACT_EMAIL } from "@/constants/contact";
+import { CONTACT_EMAIL, ISSUES_URL } from "@/constants/contact";
 import { fonts, radius, spacing, type ColorTokens } from "@/constants/theme";
 
 const SECTIONS = [
   { title: "about.whatTitle", paragraphs: ["about.whatBody"] },
   { title: "about.accuracyTitle", paragraphs: ["about.accuracyBody", "about.independent"] },
+];
+
+/** What the licences of the data and photos ask us to link to. */
+const CREDIT_LINKS = [
+  { key: "about.osmLink", url: "https://www.openstreetmap.org/copyright" },
+  { key: "about.dataLink", url: "https://github.com/Nadav167/Pitaron-Shetach/blob/main/app/assets/data/campsites.json" },
+  { key: "about.ccLink", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
 /**
@@ -23,6 +31,7 @@ const SECTIONS = [
 export default function AboutScreen() {
   const { t, writingDirection } = useLocale();
   const colors = useThemeColors();
+  const router = useRouter();
   const { isDesktop } = useResponsive();
   const clearance = useBottomClearance();
   const styles = useMemo(() => makeStyles(colors, writingDirection), [colors, writingDirection]);
@@ -67,7 +76,28 @@ export default function AboutScreen() {
             >
               {CONTACT_EMAIL}
             </Text>
-          ) : null}
+          ) : (
+            <Text variant="bodyMedium" style={styles.link} accessibilityRole="link" onPress={() => Linking.openURL(ISSUES_URL)}>
+              {t("about.reportLink")}
+            </Text>
+          )}
+        </View>
+
+        <View style={styles.section}>
+          <Text variant="titleMedium" style={styles.sectionTitle}>
+            {t("about.creditsTitle")}
+          </Text>
+          <Text variant="bodyMedium" style={styles.paragraph}>
+            {t("about.creditsBody")}
+          </Text>
+          {CREDIT_LINKS.map(({ key, url }) => (
+            <Text key={key} variant="bodyMedium" style={styles.link} accessibilityRole="link" onPress={() => Linking.openURL(url)}>
+              {t(key)}
+            </Text>
+          ))}
+          <Text variant="bodyMedium" style={styles.link} accessibilityRole="link" onPress={() => router.push("/privacy")}>
+            {t("privacy.title")}
+          </Text>
         </View>
       </ScrollView>
     </View>
@@ -98,6 +128,6 @@ function makeStyles(colors: ColorTokens, writingDirection: "rtl" | "ltr") {
     },
     sectionTitle: { fontFamily: fonts.displayBold, color: colors.text, ...text },
     paragraph: { color: colors.textMuted, lineHeight: 22, ...text },
-    link: { color: colors.primary, fontFamily: fonts.bodyBold, textAlign: "right" },
+    link: { color: colors.primary, fontFamily: fonts.bodyBold, ...text },
   });
 }

@@ -28,6 +28,8 @@ export default function TabsLayout() {
         <Tabs.Screen name="agent" options={{ title: t("tabs.agent") }} />
         <Tabs.Screen name="itineraries" options={{ title: t("tabs.itineraries") }} />
         <Tabs.Screen name="about" options={{ title: t("about.title") }} />
+        <Tabs.Screen name="privacy" options={{ title: t("privacy.title") }} />
+        <Tabs.Screen name="delete-account" options={{ title: t("deleteAccount.title") }} />
         <Tabs.Screen name="login" options={{ title: t("auth.loginTitle") }} />
         <Tabs.Screen name="register" options={{ title: t("auth.registerTitle") }} />
       </Tabs>
