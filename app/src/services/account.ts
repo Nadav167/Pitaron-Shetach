@@ -1,12 +1,16 @@
 import {
   createUserWithEmailAndPassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
   type User,
 } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { API_URL } from "@/constants/api";
 import { auth, db } from "@/lib/firebase";
+import { removeKey } from "@/lib/storage";
 
 /**
  * Account business logic: register, log in, log out and read the user's
@@ -151,4 +155,33 @@ export async function fetchProfile(userId: string): Promise<Profile | null> {
   } catch (error) {
     throw toAccountError(error);
   }
+}
+
+/**
+ * Permanently deletes the signed-in user's account and data. Asks Firebase
+ * to check the password again first (the server insists on a sign-in from
+ * the last few minutes), then the server deletes everything, because the
+ * security rules don't let the app itself remove the profile.
+ */
+export async function deleteAccount(password: string): Promise<void> {
+  const user = services().auth.currentUser;
+  if (!user?.email) throw new AccountError("unknown");
+  if (!password) throw new AccountError("missingFields");
+  let token: string;
+  try {
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+    token = await user.getIdToken(true);
+  } catch (error) {
+    throw toAccountError(error);
+  }
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/api/account/delete`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+  } catch {
+    throw new AccountError("network");
+  }
+  const body = (await res.json().catch(() => null)) as { deleted?: boolean } | null;
+  if (!res.ok || !body?.deleted) throw new AccountError("unknown");
+  removeKey(`agentChat:${user.uid}`);
+  await signOut(services().auth);
 }

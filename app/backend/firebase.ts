@@ -43,7 +43,11 @@ export function isFirebaseConfigured(): boolean {
   return Boolean(process.env.FIREBASE_SERVICE_ACCOUNT);
 }
 
-export type UserContext = { userId: string };
+export type UserContext = {
+  userId: string;
+  /** When they last typed their password, in seconds since 1970. */
+  signedInAt: number;
+};
 
 /** The signed-in user behind a `Bearer <ID token>` header, or null. */
 export async function authenticate(authorization: string | null): Promise<UserContext | null> {
@@ -54,7 +58,7 @@ export async function authenticate(authorization: string | null): Promise<UserCo
   try {
     // checkRevoked: a signed-out-everywhere / disabled user is refused.
     const decoded = await getAuth(fb.app).verifyIdToken(token, true);
-    return { userId: decoded.uid };
+    return { userId: decoded.uid, signedInAt: decoded.auth_time };
   } catch {
     return null;
   }
@@ -122,4 +126,20 @@ export async function insertItinerary(user: UserContext, plan: ItineraryPlan): P
     createdAt: FieldValue.serverTimestamp(),
   });
   return ref.id;
+}
+
+/**
+ * Deletes everything kept about the user: the profile with its favorites and
+ * itineraries, the daily usage counters, and last the sign-in itself, so a
+ * failure on the way leaves an account that can still ask again.
+ */
+export async function deleteAccount(user: UserContext): Promise<void> {
+  const fb = firebase();
+  if (!fb) throw new Error("Firebase is not configured");
+  await fb.db.recursiveDelete(fb.db.collection("users").doc(user.userId));
+  const days = await fb.db.collection("agentUsage").listDocuments();
+  const writer = fb.db.bulkWriter();
+  for (const day of days) void writer.delete(day.collection("users").doc(user.userId));
+  await writer.close();
+  await getAuth(fb.app).deleteUser(user.userId);
 }

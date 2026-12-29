@@ -103,3 +103,16 @@ export function loadJSON<T>(key: string): T | null {
 export function saveJSON(key: string, value: unknown): void {
   saveString(key, JSON.stringify(value));
 }
+
+export function removeKey(key: string): void {
+  if (!isWeb) {
+    nativeCache.delete(PREFIX + key);
+    AsyncStorage.removeItem(PREFIX + key).catch(() => {});
+    return;
+  }
+  try {
+    webStorage()?.removeItem(PREFIX + key);
+  } catch {
+    // Ignore: see the note at the top.
+  }
+}

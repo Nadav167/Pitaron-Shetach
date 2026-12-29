@@ -1,4 +1,4 @@
-import { Platform } from "react-native";
+import { API_URL } from "@/constants/api";
 import { auth } from "@/lib/firebase";
 import type { AgentChatMessage, AgentChatResponse, AgentErrorCode } from "@/types/itinerary";
 
@@ -7,16 +7,8 @@ import type { AgentChatMessage, AgentChatResponse, AgentErrorCode } from "@/type
  * app/backend/). The request carries the signed-in user's Firebase ID
  * token: the agent is for signed-in users only, and it saves itineraries
  * into their account with it.
- *
- * Where the endpoint lives:
- * - EXPO_PUBLIC_AGENT_API_URL when set (local dev: http://localhost:8787,
- *   served by `npm run agent:dev`);
- * - otherwise the website's own origin on web (Vercel serves the site and
- *   the functions together), and the live site from the native apps.
  */
 
-const AGENT_API_URL =
-  process.env.EXPO_PUBLIC_AGENT_API_URL ?? (Platform.OS === "web" ? "" : "https://pitaron-shetach.vercel.app");
 
 export class AgentError extends Error {
   code: AgentErrorCode | "network";
@@ -37,7 +29,7 @@ export async function sendAgentMessage(
 
   let res: Response;
   try {
-    res = await fetch(`${AGENT_API_URL}/api/agent/chat`, {
+    res = await fetch(`${API_URL}/api/agent/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({

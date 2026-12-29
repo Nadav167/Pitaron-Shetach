@@ -1,0 +1,55 @@
+{
+  "_comment": "Safety, access and closure notes in our own words, by campsite id (scripts/preparePublicData.js puts them first in the description). Facts were checked against the imported source text of Oct 2026. When a closure is lifted, edit or delete its line here AND in campsites.json.",
+  "closed": {
+    "osm-node-8042139350": { "since": "2026-10-19", "he": "יער ברעם סגור (לפי הודעת קק\"ל מ-19.10.2026): סכנת נפלים ועצים שרופים", "en": "Baram Forest is closed (KKL notice of 19.10.2026): danger of unexploded ordnance and burnt trees" },
+    "osm-node-12439486754": { "since": "2026-08-19", "he": "סגור עד הודעה חדשה (לפי הודעת קק\"ל מ-19.8.2026): סכנת קריסת עצים", "en": "Closed until further notice (KKL notice of 19.8.2026): danger of falling trees" }
+  },
+  "notes": {
+    "inpa-gan-hashlosha-sachne-national-park-campground": [["אין להדליק אש במקום.", "No fires allowed."]],
+    "inpa-masada-west-campground": [["מגיעים רק מערד, בכביש 3199. מכביש 90 אין גישה לרכב.", "Reach it only from Arad, on Route 3199. There is no vehicle access from Route 90."]],
+    "osm-node-683315600": [["לינה בחדרי הנופש בלבד. אי אפשר להקים כאן אוהל.", "Holiday rooms only. You can't pitch a tent here."]],
+    "osm-node-1492528122": [["הלינה והקמת אוהלים אסורות בכל שטח החוף. מתאים לביקור יום בלבד.", "Sleeping and tents are forbidden anywhere on this beach. Day visits only."]],
+    "osm-node-683315611": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."], ["אין כניסה לקרוואנים. במקלחות אין מים חמים.", "No caravans. The showers have no hot water."]],
+    "osm-node-2466847612": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."]],
+    "osm-node-4367588189": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."]],
+    "osm-node-9717142730": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."]],
+    "tiuli-375": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."]],
+    "tiuli-382": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."]],
+    "tiuli-386": [["אין להקים אוהלים בתחום החוף המוכרז; חפשו את השילוט של אזור הלינה.", "No tents within the declared bathing beach; follow the signs to the camping area."]],
+    "tiuli-377": [["כניסת קרוואנים בתיאום מראש.", "Caravans by prior arrangement."]],
+    "tiuli-438": [["כניסת קרוואנים בתיאום מראש. במקלחות אין מים חמים.", "Caravans by prior arrangement. The showers have no hot water."]],
+    "tiuli-384": [["אין במקום שירותים ציבוריים ואין תאורה בלילה.", "No public toilets and no lighting at night."]],
+    "tiuli-368": [["אין במקום ברז מים או שירותים. דרך הגישה מתאימה לכל רכב.", "No water tap or toilets. The access track suits any car."]],
+    "osm-node-665044705": [["קבוצות: תיאום בקו ליער של קק\"ל, 1-800-350-350.", "Groups: arrange through KKL's forest line, 1-800-350-350."], ["באזור נסעו משאיות כבדות לעבודות תשתית (עדכון מנובמבר 2025); סעו בזהירות.", "Heavy trucks were using the road for infrastructure works (update of November 2025); drive carefully."]],
+    "osm-node-3493631382": [["לפי הודעת קק\"ל: השירותים סגורים ויש עבודות באזור. נקבת עין חנדק סגורה בשל סכנת התמוטטות.", "Per KKL: the toilets are closed and works are under way. The Ein Hindak tunnel is closed because it may collapse."]],
+    "osm-node-5598295959": [["אין מים בחניון (לפי הודעת קק\"ל מ-12.8.2026, עד הודעה חדשה). הביאו מים אתכם.", "No water at the camp (KKL notice of 12.8.2026, until further notice). Bring your own."]],
+    "osm-node-8042139350": [["אל תיכנסו ליער עד שקק\"ל תודיע על פתיחתו.", "Stay out of the forest until KKL announces it has reopened."]],
+    "osm-node-12439486754": [["אל תיכנסו לשטח החניון עד שקק\"ל תודיע על פתיחתו. גם המים במקום סגורים.", "Stay out of the camp until KKL announces it has reopened. The water is off too."]],
+    "osm-node-11220240583": [["לפי הודעת קק\"ל: כל מבני השירותים ביער סגורים, ואסור לטפס או לגלוש במצוק שילת.", "Per KKL: all toilet blocks in the forest are closed, and climbing or abseiling on the Shilat cliff is forbidden."]],
+    "osm-node-9315127944": [["אסור להדליק מדורות; מנגל מותר. השירותים והמים לא פעלו בעדכון האחרון.", "No campfires; barbecues are allowed. The toilets and water were out of order at the last update."]],
+    "osm-way-531009238": [["הדרך משובשת ודווח שהיא עבירה לרכב 4X4 בלבד. בדקו לפני היציאה במוקד רשות הטבע והגנים, *3639.", "The track is damaged and was reported passable by 4x4 only. Check with the Nature and Parks Authority before you go, *3639."]],
+    "osm-way-1536260997": [["הגישה ברכב שטח או ברגל בלבד.", "Reachable by off-road vehicle or on foot only."]],
+    "osm-way-1124340362": [["אין במקום תשתיות והוא חשוף לרוחות חזקות.", "No facilities, and exposed to strong winds."]],
+    "inpa-free-342778": [["אל תיכנסו למבנה העתיק בנבי רובין: הוא מסוכן.", "Don't enter the old building at Nabi Rubin: it is dangerous."]],
+    "osm-node-1019030208": [["אחרי גשם דרכי העפר עלולות להיות בוציות ובלתי עבירות.", "After rain the dirt tracks may be muddy and impassable."]],
+    "inpa-free-342680": [["אחרי גשם דרכי העפר עלולות להיות בוציות ובלתי עבירות.", "After rain the dirt tracks may be muddy and impassable."]],
+    "osm-node-2273623677": [["הפנייה מכביש 40 היא לדרך עפר, כ-3 ק\"מ. מי שמגיע מצפון לא יכול לפנות שמאלה וצריך להמשיך עד למקום מותר לפרסה.", "The turn off Route 40 is onto a dirt track, about 3 km long. There is no left turn from the north; drive on to a legal U-turn."]],
+    "osm-node-4434032305": [["החניון ליד עיקול חד בכביש: היזהרו בכניסה וביציאה.", "The camp is beside a sharp bend: take care entering and leaving."]],
+    "osm-way-1130785041": [["המקום בשטח אש. בדקו שהכניסה מותרת לפני שמגיעים.", "This is inside a firing zone. Check that entry is allowed before you come."]]
+  },
+  "priceNotes": {
+    "gc-peace-forest-camping-jerusalem": ["אוהל פרטי: 60 ₪ למבוגר, 45 ₪ לילד (5–18), חייל או אזרח ותיק. יש גם אוהלים להשכרה ויחידות אירוח.", "Own tent: ₪60 per adult, ₪45 per child (5–18), soldier or senior. Rental tents and lodging units also available."],
+    "osm-node-2291522119": ["קבוצה אחת בכל פעם, מינימום 1,760 ₪. מעל 16 איש: 110 ₪ לאדם ללילה.", "One group at a time, minimum ₪1,760. Over 16 people: ₪110 per person per night."],
+    "tiuli-496": ["המחיר תלוי בסוג הלינה.", "The price depends on the type of lodging."],
+    "tiuli-505": ["המחירים משתנים לפי עונה וסוג הלינה. כדאי לבדוק בטלפון.", "Prices vary by season and lodging type. Best to check by phone."],
+    "tiuli-606": ["חאן גדול: 160 ₪ לאדם. חאן קטן או מתחם משפחתי: 180 ₪ לאדם.", "Large khan: ₪160 per person. Small khan or family area: ₪180 per person."]
+  },
+  "hoursNotes": {
+    "osm-node-4860060221": ["בתיאום מראש. ימי הקבלה והשעות משתנים לפי עונה; בדקו בטלפון.", "By prior arrangement. Arrival days and hours change by season; check by phone."],
+    "tiuli-314": ["בתיאום מראש. כניסה לחדרים מ-15:00, יציאה עד 11:00.", "By prior arrangement. Room check-in from 15:00, check-out by 11:00."],
+    "tiuli-496": ["א'–ה' 08:00–16:00, שישי–שבת 08:00–15:00. ייתכנו שינויים בעונות ובחגים.", "Sun–Thu 08:00–16:00, Fri–Sat 08:00–15:00. May change by season and on holidays."],
+    "tiuli-505": ["כניסה 15:00–21:00, יציאה עד 11:00.", "Check-in 15:00–21:00, check-out by 11:00."],
+    "tiuli-547": ["בתיאום מראש.", "By prior arrangement."],
+    "tiuli-607": ["פתוח כל השנה חוץ מיום כיפור. קיץ: כניסה מ-15:00, יציאה עד 12:00. חורף: כניסה מ-14:00, יציאה עד 11:00.", "Open all year except Yom Kippur. Summer: in from 15:00, out by 12:00. Winter: in from 14:00, out by 11:00."]
+  }
+}

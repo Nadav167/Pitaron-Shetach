@@ -104,6 +104,7 @@ export default function RegisterScreen() {
         onSubmitEditing={submit}
       />
       <AuthError message={error} />
+      <AuthSwitch prompt={t("privacy.registerNote")} action={t("privacy.title")} onPress={() => router.push("/privacy")} />
       <AuthSubmit label={t("auth.submitRegister")} busy={busy} onPress={submit} />
       <AuthSwitch prompt={t("auth.haveAccount")} action={t("auth.toLogin")} onPress={() => router.replace("/login")} />
     </AuthScreen>

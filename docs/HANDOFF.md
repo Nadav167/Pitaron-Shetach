@@ -9,6 +9,13 @@
 > - Firebase project `pitron-shetach`: Email/Password on, Firestore (eur3) with the rules published; `FIREBASE_SERVICE_ACCOUNT` set on Vercel.
 > The sections below describe the Supabase setup as it was.
 
+> **2026-12-29: public release prep** (branch `public-release`).
+> - Photos and text copied from tiuli, parks.org.il and gocamping are gone from `campsites.json`. After ANY import or enrichment run `node scripts/preparePublicData.js`; safety and closure notes in our own words live in `scripts/data/siteNotes.json`. An importer that refreshes a record must drop its `source.publicText` mark.
+> - About 140 coordinates still come from tiuli.com's Waze links.
+> - `/privacy` (keep it true when data use changes), `/delete-account` + `POST /api/account/delete` (Admin SDK, needs a sign-in from the last 5 minutes).
+> - `CONTACT_EMAIL` is empty until there is a real mailbox; About links to GitHub issues meanwhile.
+> - Page counts: Vercel Web Analytics script in `app/public/index.html`; it must be enabled on the Vercel project.
+
 Read this before starting. Older detail is in `docs/ARCHITECTURE.md` and the claude.ai project docs.
 
 ## State of the repo
